@@ -8,7 +8,7 @@
   </head>
   <body>
     <nav class="navbar">
-      <div class="logo">ProjeSitesi</div>
+      <div class="logo"></div>
       <div class="menu-icon" onclick="toggleMenu()">☰</div>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Anasayfa</a></li>
@@ -46,9 +46,16 @@
         navLinks.classList.toggle("show");
       }
 
+      // Linklere tıklanınca menüyü kapat
+      document.querySelectorAll(".nav-links li a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("navLinks").classList.remove("show");
+        });
+      });
+
       // Yorum ekleme işlemi
       function yorumEkle() {
-        const yazar = document.getElementById("commentAuthor").value; // Yazarın adını al
+        const yazar = document.getElementById("commentAuthor").value;
         const yorum = document.getElementById("yorum").value;
 
         if (yorum.trim() === "" || yazar.trim() === "")
@@ -60,8 +67,8 @@
           body: JSON.stringify({ metin: yorum, yazar: yazar }),
         })
           .then(() => {
-            document.getElementById("yorum").value = ""; // kutuyu temizle
-            document.getElementById("commentAuthor").value = ""; // yazar kutusunu temizle
+            document.getElementById("yorum").value = "";
+            document.getElementById("commentAuthor").value = "";
             alert(
               "Yorumunuz başarıyla gönderildi. Onaylandıktan sonra yayınlanacaktır!"
             );
@@ -71,11 +78,11 @@
 
       // Yorumları çekip ekranda gösterme (Sadece onaylanmış yorumlar)
       function yorumlariGetir() {
-        fetch("http://localhost:3000/api/comments?onaylandi=true") // Sadece onaylanmış yorumları çeker
+        fetch("http://localhost:3000/api/comments?onaylandi=true")
           .then((res) => res.json())
           .then((data) => {
             const yorumDiv = document.getElementById("yorumlar");
-            yorumDiv.innerHTML = ""; // önce temizle
+            yorumDiv.innerHTML = "";
 
             data.forEach((item) => {
               const yorumElement = document.createElement("div");
@@ -92,10 +99,7 @@
           .catch((err) => console.error("Yorumlar alınırken hata:", err));
       }
 
-      // Sayfa açılır açılmaz yorumları getir
       yorumlariGetir();
-
-      // Her 15 saniyede bir yorumları otomatik yenile
       setInterval(yorumlariGetir, 15000);
     </script>
   </body>

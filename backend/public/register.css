@@ -1,19 +1,21 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   padding: 0;
-  font-family: "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #16222a, #3a6073);
-  height: 100vh;
+  font-family: "Arial", sans-serif;
+  background-color: #1c1c1c; /* iletişim sayfası arka plan rengi */
+  color: #f1f1f1;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  color: #ffffff;
 }
 
+/* Menü */
 nav {
-  background-color: rgba(0, 0, 0, 0.7);
+  background-color: #333;
   padding: 12px 0;
   position: sticky;
   top: 0;
@@ -41,7 +43,7 @@ nav ul li a {
 
 nav ul li a:hover,
 nav ul li a.active {
-  color: #1abc9c;
+  color: #ff9800; /* turuncu hover */
 }
 
 /* Hamburger Menü */
@@ -50,7 +52,7 @@ nav ul li a.active {
   font-size: 28px;
   padding: 10px 20px;
   cursor: pointer;
-  color: #f1f1f1;
+  color: #ff9800;
   position: absolute;
   top: 12px;
   right: 20px;
@@ -61,7 +63,7 @@ nav ul li a.active {
   nav ul {
     flex-direction: column;
     display: none;
-    background-color: rgba(0, 0, 0, 0.9);
+    background-color: #333;
     position: absolute;
     top: 50px;
     right: 0;
@@ -79,11 +81,11 @@ nav ul li a.active {
   }
 }
 
+/* Register container */
 .register-container {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: #333; /* iletişim sayfası ile uyumlu koyu arka plan */
   padding: 45px 35px;
   border-radius: 20px;
-  backdrop-filter: blur(12px);
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
   width: 350px;
   text-align: center;
@@ -91,7 +93,7 @@ nav ul li a.active {
 }
 
 header h1 {
-  color: #1abc9c;
+  color: #ff9800; /* başlık turuncu */
   font-size: 28px;
   margin-bottom: 10px;
   text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
@@ -113,7 +115,7 @@ header p {
   margin-bottom: 20px;
   border: none;
   border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 152, 0, 0.12); /* hafif turuncu ton */
   color: #fff;
   font-size: 15px;
   transition: 0.3s ease;
@@ -124,15 +126,15 @@ header p {
 }
 
 .register-container input:focus {
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 152, 0, 0.25); /* turuncu vurgu */
   outline: none;
 }
 
 .register-container button {
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #1abc9c, #16a085);
-  color: #fff;
+  background-color: #ff9800; /* turuncu buton */
+  color: #1c1c1c;
   border: none;
   border-radius: 10px;
   font-size: 16px;
@@ -142,22 +144,11 @@ header p {
 }
 
 .register-container button:hover {
-  background: linear-gradient(135deg, #16a085, #0e7c6f);
+  background-color: #f57c00; /* hover koyu turuncu */
 }
 
 #message {
   margin-top: 15px;
   font-size: 14px;
-  color: #ecf0f1;
-}
-
-.menu ul {
-  transform: translateX(100%);
-  transition: transform 0.3s ease-in-out;
-  /* Menü mobilde sağdan gizlenmiş durumda */
-}
-
-.menu ul.active {
-  transform: translateX(0);
-  /* Menü açıldığında görünür olur */
+  color: #f1f1f1;
 }

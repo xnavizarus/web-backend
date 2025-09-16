@@ -13,7 +13,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgba(0, 0, 0, 0.7);
+  background-color: #333; /* Ana sayfa ve hakkımızda ile aynı arka plan */
   padding: 12px 20px;
   position: sticky;
   top: 0;
@@ -23,31 +23,45 @@ body {
 .navbar .logo {
   font-size: 24px;
   font-weight: bold;
+  color: #ff9800; /* Ana sayfa ile uyumlu logo rengi */
 }
 
 .navbar .menu-icon {
-  display: none;
-  font-size: 24px;
+  display: block;
+  font-size: 28px;
   cursor: pointer;
+  color: #ff9800; /* Hamburger renk */
+  background: none;
+  border: none;
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 200;
 }
 
+/* Navbar linkleri */
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 20px;
+  gap: 25px;
   justify-content: center;
   flex: 1;
 }
 
 .nav-links li a {
   text-decoration: none;
-  color: #fff;
+  color: #f1f1f1;
   font-size: 16px;
-  transition: 0.3s;
+  font-weight: bold;
+  padding: 10px 14px;
+  transition: all 0.3s ease;
 }
 
-.nav-links li a:hover {
-  color: #34e89e;
+.nav-links li a:hover,
+.nav-links li a.active {
+  background-color: #ff9800;
+  color: #1c1c1c;
+  border-radius: 8px;
 }
 
 /* Mobil navbar */
@@ -58,22 +72,29 @@ body {
 
   .nav-links {
     flex-direction: column;
-    position: absolute;
+    position: fixed;
     top: 60px;
-    right: -100%;
-    background-color: rgba(0, 0, 0, 0.95);
-    width: 200px;
-    padding: 20px;
-    border-radius: 0 0 10px 10px;
-    transition: 0.3s;
+    right: 0;
+    height: 100%;
+    width: 220px;
+    background-color: #333; /* Ana sayfa ile uyumlu */
+    padding-top: 60px;
+    gap: 20px;
+    transform: translateX(100%);
+    transition: transform 0.4s ease-in-out; /* Daha yavaş animasyon */
+    z-index: 150;
   }
 
   .nav-links.show {
-    right: 0;
+    transform: translateX(0);
   }
 
   .nav-links li {
-    margin: 15px 0;
+    text-align: center;
+  }
+
+  .nav-links li a {
+    font-size: 18px;
   }
 }
 
@@ -81,7 +102,7 @@ body {
 .container {
   padding: 30px;
   max-width: 600px;
-  margin: 80px auto 30px auto;
+  margin: 100px auto 30px auto; /* Navbar altına boşluk */
   background-color: rgba(0, 0, 0, 0.6);
   border-radius: 20px;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
@@ -92,6 +113,7 @@ body {
 .container h2 {
   text-align: center;
   margin-bottom: 20px;
+  color: #ff9800; /* Ana sayfa uyumlu başlık rengi */
 }
 
 /* Yorum formu */
@@ -102,23 +124,32 @@ body {
   margin-bottom: 30px;
 }
 
+.yorum-form input,
 .yorum-form textarea {
-  resize: vertical;
   padding: 12px;
   border: none;
   border-radius: 10px;
   font-size: 15px;
-  background-color: #ffffff;
+}
+
+.yorum-form input {
+  background-color: #fff;
+  color: #333;
+}
+
+.yorum-form textarea {
+  resize: vertical;
+  background-color: #fff;
   color: #333;
   min-height: 100px;
 }
 
 .yorum-form button {
   padding: 12px;
-  background: linear-gradient(135deg, #34e89e, #0f3443);
+  background: linear-gradient(135deg, #ff9800, #f57c00);
   border: none;
   border-radius: 10px;
-  color: #ffffff;
+  color: #fff;
   font-size: 16px;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -133,6 +164,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 15px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-top: 10px;
 }
 
 .yorum {
@@ -140,12 +175,12 @@ body {
   padding: 15px;
   border-radius: 10px;
   transition: all 0.3s ease;
-  cursor: pointer; /* tıklanabilir hissi için */
+  cursor: pointer;
 }
 
 .yorum:hover {
   background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid #34e89e; /* hoverda çerçeve eklersen güzel olur */
+  border: 1px solid #ff9800; /* Hoverda turuncu çerçeve */
 }
 
 .yorum p {
@@ -158,9 +193,42 @@ body {
   color: #b3cde0;
   font-style: italic;
 }
-#yorumlar {
-  max-height: 300px; /* Yorumlar kutusunun maksimum yüksekliği */
-  overflow-y: auto; /* Yorum çoksa scroll çıkar */
-  padding-right: 8px; /* Scroll için boşluk */
-  margin-top: 10px; /* Form ile yorumlar arasında biraz boşluk */
+
+@media (min-width: 769px) {
+  .menu-icon {
+    display: none; /* Desktopta gizle */
+  }
+
+  .nav-links {
+    transform: none !important; /* Desktopta menüyü normal göster */
+    flex-direction: row !important;
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    height: auto !important;
+    width: auto !important;
+    background: none !important;
+    gap: 25px !important;
+    padding: 0 !important;
+  }
+}
+
+/* Desktopta hamburger ikonunu gizle ve menüyü normal göster */
+@media (min-width: 769px) {
+  .menu-icon {
+    display: none !important; /* Desktopta 3 çizgi kaybolacak */
+  }
+
+  .nav-links {
+    transform: none !important;
+    flex-direction: row !important;
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    height: auto !important;
+    width: auto !important;
+    background: none !important;
+    gap: 25px !important;
+    padding: 0 !important;
+  }
 }
